@@ -25,7 +25,7 @@ theme[title]="#14211D"
 theme[hi_fg]="#006561"
 
 # Background color of selected items
-theme[selected_bg]="#8ACCC8"
+theme[selected_bg]="#E2E2E2"
 
 # Foreground color of selected items
 theme[selected_fg]="#006561"
