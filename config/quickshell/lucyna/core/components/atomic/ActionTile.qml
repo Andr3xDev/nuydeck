@@ -9,6 +9,7 @@ Rectangle {
     property string glyph: ""
     property bool fired: false
     property bool selected: false
+    property string hostLayer: "surface"
 
     signal clicked()
 
@@ -17,7 +18,10 @@ Rectangle {
     implicitWidth: side
     implicitHeight: side
     radius: Theme.Tokens.radius.lg
-    color: fired ? Theme.Tokens.color.accentSurface : Theme.Tokens.color.surface
+    // Transparent in the hover hue so the color animation does not pass through black.
+    color: fired ? Theme.Tokens.color.accentSurface
+         : area.containsMouse ? Theme.Tokens.hoverFor(hostLayer)
+         : Qt.alpha(Theme.Tokens.hoverFor(hostLayer), 0)
     border.width: (fired || selected) ? Theme.Tokens.border.md : Theme.Tokens.border.sm
     border.color: (fired || selected) ? Theme.Tokens.color.accent : Theme.Tokens.color.border
 
@@ -37,7 +41,9 @@ Rectangle {
     }
 
     MouseArea {
+        id: area
         anchors.fill: parent
+        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
     }

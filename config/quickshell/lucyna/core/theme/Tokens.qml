@@ -18,9 +18,20 @@ QtObject {
     readonly property QtObject color: QtObject {
         readonly property color bg:             ThemeManager.p.neutral.bg
         readonly property color surface:        ThemeManager.p.neutral.surface
+        readonly property color surfaceRaised:  ThemeManager.p.neutral.surfaceRaised
         readonly property color border:         ThemeManager.p.neutral.border
         readonly property color borderMuted:    ThemeManager.p.neutral.borderMuted
         readonly property color borderStrong:   ThemeManager.p.neutral.borderStrong
+        readonly property color borderControl:  ThemeManager.p.neutral.borderControl
+        readonly property color bgHover:        ThemeManager.p.neutral.bgHover
+        readonly property color bgPressed:      ThemeManager.p.neutral.bgPressed
+        readonly property color surfaceHover:   ThemeManager.p.neutral.surfaceHover
+        readonly property color surfacePressed: ThemeManager.p.neutral.surfacePressed
+        readonly property color raisedHover:    ThemeManager.p.neutral.raisedHover
+        readonly property color raisedPressed:  ThemeManager.p.neutral.raisedPressed
+        readonly property color selectedFill:      ThemeManager.p.neutral.selectedFill
+        readonly property color selectedFillHover: ThemeManager.p.neutral.selectedFillHover
+        readonly property color selectedText:      ThemeManager.p.hue.turquoise.fill
         readonly property color textPrimary:    ThemeManager.p.neutral.textPrimary
         readonly property color textSecondary:  ThemeManager.p.neutral.textSecondary
         readonly property color textMuted:      ThemeManager.p.neutral.textMuted
@@ -196,9 +207,22 @@ QtObject {
         }
     }
 
-    // Hover rule: use color.surface for navigation/list-row hover states;
-    // use color.accentSurface for accent-owned affordances (delete, confirm,
-    // select) where the hover should read as "this action matters".
+    // Hover rule: hover and pressed are one step toward the text from the layer
+    // the item sits on ("bg" | "surface" | "raised"); idle neutral fills stay
+    // transparent so they read on any layer. Use color.accentSurface for
+    // accent-owned affordances (delete, confirm, select) where the hover
+    // should read as "this action matters".
+    function hoverFor(layer) {
+        if (layer === "surface") return color.surfaceHover
+        if (layer === "raised")  return color.raisedHover
+        return color.bgHover
+    }
+
+    function pressedFor(layer) {
+        if (layer === "surface") return color.surfacePressed
+        if (layer === "raised")  return color.raisedPressed
+        return color.bgPressed
+    }
 
     // Shared severity->color decision. Callers keep their own thresholds;
     // only the color mapping is centralized here.

@@ -59,7 +59,7 @@ Item {
 
         highlight: Rectangle {
             radius: Theme.Tokens.radius.lg
-            color: Theme.Tokens.color.surface
+            color: Theme.Tokens.color.surfaceHover
         }
 
         delegate: Item {

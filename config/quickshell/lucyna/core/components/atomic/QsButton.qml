@@ -9,9 +9,12 @@ import "../../animations" as Animations
 
     Variants
     --------
-    "ghost"   neutral bg, lighter on hover, textPrimary label  (default)
-    "outline" ghost + neutral border
+    "ghost"   transparent, hover/pressed fill of its `hostLayer`, textPrimary label  (default)
+    "outline" ghost + control border
     "filled"  hue surface bg, hue fill label
+
+    `hostLayer` ("bg" | "surface" | "raised") names the layer the button sits on;
+    neutral hover and pressed fills step from it.
 
     `hue` names the color pair of "filled" (accent, accentSecondary, info,
     success, warning, danger). Unknown variant renders as ghost; unknown hue as
@@ -35,6 +38,7 @@ Rectangle {
     property string variant: "ghost"
     property string hue: "accent"
     property string size: "md"
+    property string hostLayer: "bg"
 
     property bool selected: false
     property color focusColor: _colored ? _hueFill : _neutralFocusColor
@@ -46,7 +50,7 @@ Rectangle {
     property color hoverLabelColor: labelColor
 
     property int   borderWidth: _variant === "outline" ? Theme.Tokens.border.sm : 0
-    property color borderColor: Theme.Tokens.color.border
+    property color borderColor: Theme.Tokens.color.borderControl
 
     signal clicked()
 
@@ -83,9 +87,10 @@ Rectangle {
     readonly property color _hueSurface:  _hue.surface
     readonly property color _neutralFocusColor: Theme.Tokens.color.accentSurface
 
-    readonly property color _variantBg:      _colored ? _hueSurface : Theme.Tokens.color.surface
-    readonly property color _variantHover:   _colored ? Qt.lighter(_hueSurface) : Theme.Tokens.color.borderMuted
-    readonly property color _variantPressed: _colored ? Qt.darker(_hueSurface)  : Theme.Tokens.color.bg
+    // Transparent in the hover hue so the color animation does not pass through black.
+    readonly property color _variantBg:      _colored ? _hueSurface : Qt.alpha(Theme.Tokens.hoverFor(hostLayer), 0)
+    readonly property color _variantHover:   _colored ? Qt.lighter(_hueSurface) : Theme.Tokens.hoverFor(hostLayer)
+    readonly property color _variantPressed: _colored ? Qt.darker(_hueSurface)  : Theme.Tokens.pressedFor(hostLayer)
     readonly property color _variantLabel:   _colored ? _hueFill : Theme.Tokens.color.textPrimary
 
     readonly property bool  _focused:    selected || activeFocus

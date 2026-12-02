@@ -94,7 +94,7 @@ FocusScope {
         radius: Theme.Tokens.radius.md
         border.width: Theme.Tokens.border.sm
         border.color: Theme.Tokens.color.border
-        color: Theme.Tokens.color.bg
+        color: Theme.Tokens.color.surfaceRaised
 
         ColumnLayout {
             id: column
@@ -166,6 +166,7 @@ FocusScope {
                 spacing: Theme.Tokens.space.sm
 
                 QsButton {
+                    hostLayer: "raised"
                     label: "No"
                     selected: root.pickIndex !== root.confirmYesIndex
                     onClicked: root.confirmed(false)
@@ -207,7 +208,7 @@ FocusScope {
                     width: ListView.view.width
                     height: root._pickRowH
                     radius: Theme.Tokens.radius.sm
-                    color: current ? Theme.Tokens.color.surface : "transparent"
+                    color: current ? Theme.Tokens.color.selectedFill : "transparent"
 
                     QsText {
                         anchors.fill: parent
@@ -218,7 +219,7 @@ FocusScope {
                         elide: Text.ElideRight
                         textFormat: Text.PlainText
                         text: option.modelData
-                        color: Theme.Tokens.color.textPrimary
+                        color: option.current ? Theme.Tokens.color.selectedText : Theme.Tokens.color.textPrimary
                     }
                 }
             }

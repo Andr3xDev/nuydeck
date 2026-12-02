@@ -213,7 +213,7 @@ Item {
                         width: root._cellSize - root._cellGap
                         height: width
                         radius: width / 2
-                        color: modelData.isToday ? root._todayColor : Theme.Tokens.color.bg
+                        color: modelData.isToday ? root._todayColor : "transparent"
                     }
 
                     QsText {

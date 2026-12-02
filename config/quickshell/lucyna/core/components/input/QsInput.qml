@@ -9,7 +9,7 @@ import "../../animations" as Animations
 
     Styles
     ------
-    "boxed"     surface box, neutral border, glyph and leading/trailing content (default)
+    "boxed"     transparent box, control border, glyph and leading/trailing content (default)
     "underline" no box, a single bottom line; no glyph, no slots.
                 Placeholder fades out on input; with a centered field the
                 cursor sits at the end of the placeholder.
@@ -42,7 +42,7 @@ Item {
     property Item trailingContent
     property bool secret: false
     property bool selectAllOnFocus: false
-    property color borderColor: Theme.Tokens.color.border
+    property color borderColor: Theme.Tokens.color.borderControl
 
     signal accepted
     signal keyPressed(var event)
@@ -134,7 +134,7 @@ Item {
         }
         background: Rectangle {
             visible: root._boxed
-            color: Theme.Tokens.color.surface
+            color: "transparent"
             radius: root._size.radius
             border.width: Theme.Tokens.border.sm
             border.color: Qt.tint(root.borderColor, root._errorTint)

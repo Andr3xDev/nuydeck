@@ -99,7 +99,7 @@ PanelBase {
                     onCountChanged: { currentIndex = 0; positionViewAtBeginning(); }
                     highlight: Rectangle {
                         radius: Theme.Tokens.radius.lg
-                        color: Theme.Tokens.color.surface
+                        color: Theme.Tokens.color.bgHover
                     }
                     delegate: Item {
                         id: delegateRoot

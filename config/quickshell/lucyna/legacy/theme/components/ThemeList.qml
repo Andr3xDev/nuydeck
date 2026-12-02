@@ -30,8 +30,8 @@ Item {
                 property bool isHovered: itemMouseArea.containsMouse
 
                 color: isActive
-                    ? Theme.Tokens.color.accent
-                    : (isHovered ? Theme.Tokens.color.surface : Theme.Tokens.color.bg)
+                    ? (isHovered ? Theme.Tokens.color.selectedFillHover : Theme.Tokens.color.selectedFill)
+                    : (isHovered ? Theme.Tokens.color.raisedHover : Qt.alpha(Theme.Tokens.color.raisedHover, 0))
                 radius: Theme.Tokens.radius.sm
                 border.color: Theme.Tokens.color.borderStrong
                 border.width: isActive ? 1 : 0
@@ -65,7 +65,7 @@ Item {
                         text: Theme.ThemeManager.getVariantDisplayName(modelData)
                         role: "body"
                         color: themeItem.isActive
-                            ? Theme.Tokens.color.onAccent
+                            ? Theme.Tokens.color.selectedText
                             : Theme.Tokens.color.textMuted
                         font.bold: themeItem.isActive
                         elide: Text.ElideRight

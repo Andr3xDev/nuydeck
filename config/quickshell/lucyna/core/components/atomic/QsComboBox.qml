@@ -13,12 +13,12 @@ ComboBox {
     implicitHeight: 32
 
     background: Rectangle {
-        color:        Theme.Tokens.color.surface
+        color:        "transparent"
         radius:       Theme.Tokens.radius.lg
         border.width: 1
         border.color: root.activeFocus
                           ? Theme.Tokens.color.accent
-                          : Theme.Tokens.color.border
+                          : Theme.Tokens.color.borderControl
     }
 
     contentItem: QsText {
@@ -32,20 +32,21 @@ ComboBox {
     delegate: ItemDelegate {
         width:       root.width
         highlighted: root.highlightedIndex === index
+        readonly property bool chosen: root.currentIndex === index
 
         contentItem: QsText {
             leftPadding:       8
             text:              modelData
             role:              "subtitle"
-            color:             highlighted
-                                   ? Theme.Tokens.color.accent
+            color:             chosen
+                                   ? Theme.Tokens.color.selectedText
                                    : Theme.Tokens.color.textPrimary
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {
-            color:  highlighted
-                        ? Theme.Tokens.color.accentSurface
-                        : Theme.Tokens.color.surface
+            color:  chosen
+                        ? (highlighted ? Theme.Tokens.color.selectedFillHover : Theme.Tokens.color.selectedFill)
+                        : (highlighted ? Theme.Tokens.color.raisedHover : "transparent")
             radius: Theme.Tokens.radius.md
         }
     }
@@ -56,7 +57,7 @@ ComboBox {
         padding: 0
 
         background: Rectangle {
-            color:        Theme.Tokens.color.surface
+            color:        Theme.Tokens.color.surfaceRaised
             radius:       Theme.Tokens.radius.lg
             border.width: 1
             border.color: Theme.Tokens.color.border

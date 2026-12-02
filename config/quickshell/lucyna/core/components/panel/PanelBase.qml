@@ -214,6 +214,7 @@ Item {
             rayTone: Services.PanelService.focusRayTone(root.name)
             progress: root._staged ? root.progress : 1
             strokeTipOutset: root._barAttached ? 0 : Theme.Tokens.comp.panelSurface.depthInset
+            fillColor: root._barAttached ? Theme.Tokens.color.bg : Theme.Tokens.color.surface
             availableWidth: root.host && root.host.screen ? root.host.screen.width : 0
             availableHeight: root.host && root.host.screen ? root.host.screen.height : 0
             contentActive: root.present
