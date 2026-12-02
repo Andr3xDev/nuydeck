@@ -14,7 +14,7 @@ floating-hack = true
 # Exit directly after copy/save action. 0.20.1: Does not apply to save as
 early-exit = true
 # Draw corners of rectangles round if the value is greater than 0 (0 disables rounded corners)
-corner-roundness = 10
+corner-roundness = 8
 # Select the tool on startup [possible values: pointer, crop, line, arrow, rectangle, text, marker, blur, brush]
 initial-tool = "arrow"
 # Configure the command to be called on copy, for example `wl-copy`
@@ -82,7 +82,7 @@ highlight = "g"
 
 # Font to use for text annotations
 [font]
-family = "Roboto"
+family = "IBM Plex Sans"
 style = "Regular"
 # specify fallback fonts (0.20.1)
 # Please note, there is no default setting for these and the fonts listed below
