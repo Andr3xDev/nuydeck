@@ -4,41 +4,41 @@
 # ---------------------------------------------------------------------------
 
 # General stuff — Nuytek Nadir
-background = #151515
-foreground = #E9EDEB
+background = #121212
+foreground = #E7EFEC
 cursor-color = #5AE2DD
-cursor-text = #151515
-selection-background = #143937
-selection-foreground = #E9EDEB
+cursor-text = #121212
+selection-background = #2A6360
+selection-foreground = #E7EFEC
 
 # Negro / gris — neutros
-palette = 0 = #232323
-palette = 8 = #72837D
+palette = 0 = #1E1E1E
+palette = 8 = #869B94
 
 # Rojo — semáforo (error)
-palette = 1 = #EF616D
-palette = 9 = #EF616D
+palette = 1 = #FA777E
+palette = 9 = #FA777E
 
 # Verde — semáforo (éxito)
-palette = 2 = #67E4B2
-palette = 10 = #67E4B2
+palette = 2 = #3FD09B
+palette = 10 = #3FD09B
 
 # Amarillo/naranja — semáforo (warning/peligro)
-palette = 3 = #ECEC8D
-palette = 11 = #ECEC8D
+palette = 3 = #DFDE7F
+palette = 11 = #DFDE7F
 
 # Azul → slot que `ls`/LS_COLORS usa para directorios
 palette = 4 = #5AE2DD
 palette = 12 = #5AE2DD
 
 # Magenta → slot que ya usas para comandos (zsh-syntax-highlighting)
-palette = 5 = #A6D5F2
+palette = 5 = #9BCAE6
 palette = 13 = #5AE2DD
 
 # Cian — identidad terciaria, uso raro
-palette = 6 = #A6D5F2
-palette = 14 = #A6D5F2
+palette = 6 = #9BCAE6
+palette = 14 = #9BCAE6
 
 # Blanco
-palette = 7 = #A7B4B0
-palette = 15 = #E9EDEB
+palette = 7 = #ADBEB8
+palette = 15 = #E7EFEC
