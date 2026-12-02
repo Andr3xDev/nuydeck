@@ -46,6 +46,5 @@ QtObject {
     readonly property QtObject border: QtObject {
         readonly property int sm: 1
         readonly property int md: 2
-        readonly property int lg: 4
     }
 }
