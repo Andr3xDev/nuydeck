@@ -17,10 +17,10 @@ QtObject {
 
     readonly property QtObject radius: QtObject {
         readonly property int none: 0
-        readonly property int sm: 5
-        readonly property int md: 9
+        readonly property int sm: 4
+        readonly property int md: 8
         readonly property int lg: 12
-        readonly property int panel: 10
+        readonly property int panel: 8
         readonly property int full: 9999
     }
 
