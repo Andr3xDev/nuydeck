@@ -123,6 +123,10 @@ path = "Geist"
 
 [[entry]]
 root = "fonts"
+path = "IBM_Plex_Sans"
+
+[[entry]]
+root = "fonts"
 path = "soulmaze"
 
 [[exclude]]
@@ -160,6 +164,14 @@ pattern = "Geist/.uuid"
 [[exclude]]
 root = "fonts"
 pattern = "Geist/static/.uuid"
+
+[[exclude]]
+root = "fonts"
+pattern = "IBM_Plex_Sans/.uuid"
+
+[[exclude]]
+root = "fonts"
+pattern = "IBM_Plex_Sans/static/.uuid"
 
 [[exclude]]
 root = "fonts"
