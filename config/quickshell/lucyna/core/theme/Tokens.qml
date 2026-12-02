@@ -40,29 +40,19 @@ QtObject {
         readonly property color warning:        ThemeManager.p.hue.orange.fill
         readonly property color warningSurface: ThemeManager.p.hue.orange.surface
 
-        readonly property color yellow:        ThemeManager.p.hue.yellow.fill
-        readonly property color yellowSurface: ThemeManager.p.hue.yellow.surface
-        readonly property color purple:        ThemeManager.p.hue.purple.fill
-        readonly property color purpleSurface: ThemeManager.p.hue.purple.surface
-        readonly property color pink:          ThemeManager.p.hue.pink.fill
-        readonly property color pinkSurface:   ThemeManager.p.hue.pink.surface
-
         // Reference-only aliases (doc: "hue names are aliases now"). Same
         // values as their role counterpart, kept for non-role-specific
         // consumers (per-metric icon color coding, palette/wallpaper talk).
         readonly property color turquoise:         accent
-        readonly property color turquoiseSurface:  accentSurface
         readonly property color aquamarine:        accentSecondary
         readonly property color aquamarineSurface: accentSecondarySurface
-        readonly property color blue:        info
-        readonly property color blueSurface: infoSurface
 
         // Transparency exception: the scrim dims content that isn't ours
         // (wallpaper/windows behind launchers/panels), which no opaque
         // palette color can achieve. Never permitted elsewhere.
         // QML parses hex as #AARRGGBB, not CSS's #RRGGBBAA — this is
-        // #151515 at 40% alpha (the design doc writes it #15151566 in CSS order).
-        readonly property color scrim: "#77151515"
+        // #121212 at 40% alpha (the design doc writes it #12121266 in CSS order).
+        readonly property color scrim: "#66121212"
     }
 
     // Direct passthrough to Scale — these scale names are already role names,
@@ -75,21 +65,7 @@ QtObject {
     readonly property QtObject border: Primitives.Scale.border
 
     readonly property QtObject motion: QtObject {
-        // Bezier curve primitives — passthrough of MotionCurves.qml,
-        // never read directly by a consumer (see role below).
-        readonly property QtObject curve: QtObject {
-            readonly property QtObject expressiveFastSpatial: Primitives.MotionCurves.expressiveFastSpatial
-            readonly property QtObject expressiveDefaultSpatial: Primitives.MotionCurves.expressiveDefaultSpatial
-            readonly property QtObject expressiveSlowSpatial: Primitives.MotionCurves.expressiveSlowSpatial
-            readonly property QtObject expressiveEffects: Primitives.MotionCurves.expressiveEffects
-            readonly property QtObject emphasized: Primitives.MotionCurves.emphasized
-            readonly property QtObject standard: Primitives.MotionCurves.standard
-            readonly property QtObject standardDecel: Primitives.MotionCurves.standardDecel
-            readonly property QtObject standardAccel: Primitives.MotionCurves.standardAccel
-            readonly property QtObject fastOutSlowIn: Primitives.MotionCurves.fastOutSlowIn
-        }
-
-        // Semantic roles: every Behavior reads exactly one role entry, never curve.* directly.
+        // Semantic roles: every Behavior reads exactly one role entry.
         readonly property QtObject role: QtObject {
             readonly property QtObject panelEnter: QtObject {
                 readonly property var curve: Primitives.MotionCurves.fastOutSlowIn.points
@@ -102,14 +78,6 @@ QtObject {
             readonly property QtObject effectsEnter: QtObject {
                 readonly property var curve: Primitives.MotionCurves.expressiveEffects.default_.points
                 readonly property int duration: 200
-            }
-            readonly property QtObject effectsExit: QtObject {
-                readonly property var curve: Primitives.MotionCurves.expressiveEffects.fast.points
-                readonly property int duration: 150
-            }
-            readonly property QtObject toggleSpatial: QtObject {
-                readonly property var curve: Primitives.MotionCurves.expressiveFastSpatial.points
-                readonly property int duration: 350
             }
 
             // Micro-interaction roles for hover, toggle and state-color changes; they share
