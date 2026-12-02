@@ -14,125 +14,125 @@
 
 
 [app]
-overall = { bg = "#EBEBEB" }
+overall = { bg = "#EFEFEF" }
 
 [mgr]
-cwd = { fg = "#006447" }
+cwd = { fg = "#15563C" }
 
 find_keyword = { fg = "#854F01", bold = true, italic = true, underline = true }
-find_position = { fg = "#006447", bg = "reset", bold = true, italic = true }
+find_position = { fg = "#15563C", bg = "reset", bold = true, italic = true }
 
 symlink_target = { italic = true }
 
-marker_copied = { fg = "#006447", bg = "#006447" }
-marker_cut = { fg = "#625F00", bg = "#625F00" }
+marker_copied = { fg = "#15563C", bg = "#15563C" }
+marker_cut = { fg = "#656207", bg = "#656207" }
 marker_marked = { fg = "#2F5C74", bg = "#2F5C74" }
 marker_selected = { fg = "#2F5C74", bg = "#2F5C74" }
 
-count_copied = { fg = "#F6F6F6", bg = "#006447" }
-count_cut = { fg = "#F6F6F6", bg = "#625F00" }
+count_copied = { fg = "#F7F7F7", bg = "#15563C" }
+count_cut = { fg = "#F7F7F7", bg = "#656207" }
 count_selected = { fg = "#121212", bg = "#04C7C2" }
 
 border_symbol = "│"
-border_style = { fg = "#A7A7A7" }
+border_style = { fg = "#C8C8C8" }
 
 syntect_theme = ""
 
 [indicator]
 padding = { open = "█", close = "█" }
-parent  = { fg = "#14211D", bg = "#9EE1DD" }
+parent  = { fg = "#14211D", bg = "#A3E6E2" }
 current = { fg = "#121212", bg = "#04C7C2" }
-preview = { fg = "#14211D", bg = "#9EE1DD" }
+preview = { fg = "#14211D", bg = "#A3E6E2" }
 
 [tabs]
 active = { fg = "#121212", bg = "#04C7C2", bold = true }
-inactive = { fg = "#2F3B37", bg = "#A7A7A7" }
+inactive = { fg = "#2F3B37", bg = "#C8C8C8" }
 
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "█", close = "" }
 
 [mode]
 normal_main = { fg = "#121212", bg = "#04C7C2", bold = true }
-normal_alt = { fg = "#14211D", bg = "#F6F6F6", bold = true }
+normal_alt = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 
-select_main = { fg = "#F6F6F6", bg = "#2F5C74", bold = true }
-select_alt = { fg = "#14211D", bg = "#F6F6F6", bold = true }
+select_main = { fg = "#F7F7F7", bg = "#2F5C74", bold = true }
+select_alt = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 
-unset_main = { fg = "#F6F6F6", bg = "#A82B3B", bold = true }
-unset_alt = { fg = "#14211D", bg = "#F6F6F6", bold = true }
+unset_main = { fg = "#F7F7F7", bg = "#A82B3B", bold = true }
+unset_alt = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 
 [status]
-overall = { bg = "#EBEBEB" }
+overall = { bg = "#EFEFEF" }
 sep_left = { open = "█", close = "" }
 sep_right = { open = "", close = "█" }
 
-perm_sep = { fg = "#5B6D67" }
+perm_sep = { fg = "#556761" }
 perm_type = { fg = "#854F01" }
-perm_read = { fg = "#015250" }
+perm_read = { fg = "#006561" }
 perm_write = { fg = "#A82B3B" }
 perm_exec = { fg = "#854F01" }
 
 progress_label = { fg = "#14211D", bold = true }
-progress_normal = { fg = "#015250", bg = "#EBEBEB" }
-progress_error = { fg = "#A82B3B", bg = "#EBEBEB" }
+progress_normal = { fg = "#006561", bg = "#EFEFEF" }
+progress_error = { fg = "#A82B3B", bg = "#EFEFEF" }
 
 [which]
 cols = 3
-mask = { bg = "#EBEBEB" }
-cand = { fg = "#015250" }
-rest = { fg = "#5B6D67" }
+mask = { bg = "#EFEFEF" }
+cand = { fg = "#006561" }
+rest = { fg = "#556761" }
 desc = { fg = "#14211D" }
 separator = "  "
-separator_style = { fg = "#5B6D67" }
+separator_style = { fg = "#556761" }
 
 [confirm]
-border = { fg = "#015250" }
+border = { fg = "#006561" }
 title = { fg = "#A82B3B", bold = true }
 body = { fg = "#14211D" }
 list = { fg = "#14211D" }
 btn_yes = { fg = "#121212", bg = "#04C7C2", bold = true }
-btn_no = { fg = "#14211D", bg = "#F6F6F6", bold = true }
+btn_no = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 btn_labels = ["  [y]es  ", "  (n)o  "]
 
 [spot]
-border = { fg = "#015250" }
-title = { fg = "#015250", bold = true }
+border = { fg = "#006561" }
+title = { fg = "#006561", bold = true }
 
-tbl_col = { fg = "#015250" }
+tbl_col = { fg = "#006561" }
 tbl_cell = { fg = "#121212", bg = "#04C7C2", bold = true }
 
 [notify]
-title_info = { fg = "#015250" }
+title_info = { fg = "#006561" }
 title_warn = { fg = "#854F01" }
 title_error = { fg = "#A82B3B" }
 
 [pick]
-border = { fg = "#015250" }
-active = { fg = "#015250", bold = true }
+border = { fg = "#006561" }
+active = { fg = "#006561", bold = true }
 inactive = { fg = "#2F3B37" }
 
 [input]
-border = { fg = "#015250" }
-title = { fg = "#015250", bold = true }
+border = { fg = "#006561" }
+title = { fg = "#006561", bold = true }
 value = { fg = "#14211D" }
 selected = { reversed = true }
 
 [cmp]
-border = { fg = "#015250" }
-active = { bg = "#F6F6F6", fg = "#015250", bold = true }
+border = { fg = "#006561" }
+active = { bg = "#F7F7F7", fg = "#006561", bold = true }
 inactive = { fg = "#2F3B37" }
 
 [tasks]
-border = { fg = "#015250" }
-title = { fg = "#015250", bold = true }
+border = { fg = "#006561" }
+title = { fg = "#006561", bold = true }
 hovered = { fg = "#121212", bg = "#04C7C2", bold = true }
 
 [help]
-on = { fg = "#015250" }
+on = { fg = "#006561" }
 run = { fg = "#854F01" }
 desc = { fg = "#854F01" }
 hovered = { fg = "#121212", bg = "#04C7C2", bold = true }
-footer = { fg = "#14211D", bg = "#F6F6F6" }
+footer = { fg = "#14211D", bg = "#F7F7F7" }
 
 [filetype]
 rules = [
@@ -143,10 +143,10 @@ rules = [
   { mime = "application/vnd.oasis.opendocument.*", fg = "#854F01" },
   { mime = "application/vnd.openxmlformats-officedocument.*", fg = "#854F01" },
 
-  { url = "*", is = "orphan", fg = "#F6F6F6", bg = "#A82B3B" },
+  { url = "*", is = "orphan", fg = "#F7F7F7", bg = "#A82B3B" },
   { url = "*", is = "exec", fg = "#2F5C74" },
-  { url = "*", is = "dummy", fg = "#F6F6F6", bg = "#A82B3B" },
-  { url = "*/", is = "dummy", fg = "#F6F6F6", bg = "#A82B3B" },
+  { url = "*", is = "dummy", fg = "#F7F7F7", bg = "#A82B3B" },
+  { url = "*/", is = "dummy", fg = "#F7F7F7", bg = "#A82B3B" },
 
   { url = "*/", fg = "#14211D" },
 

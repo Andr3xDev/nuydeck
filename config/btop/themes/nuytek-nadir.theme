@@ -40,23 +40,23 @@ theme[graph_text]="#ADBEB8"
 theme[proc_misc]="#9BCAE6"
 
 # Cpu box outline color
-theme[cpu_box]="#5E5E5E"
+theme[cpu_box]="#393939"
 
 # Memory/disks box outline color
-theme[mem_box]="#5E5E5E"
+theme[mem_box]="#393939"
 
 # Net up/down box outline color
-theme[net_box]="#5E5E5E"
+theme[net_box]="#393939"
 
 # Processes box outline color
-theme[proc_box]="#5E5E5E"
+theme[proc_box]="#393939"
 
 # Box divider line and small boxes line color
-theme[div_line]="#5E5E5E"
+theme[div_line]="#393939"
 
 # Temperature graph colors
 theme[temp_start]="#9BCAE6"
-theme[temp_mid]="#DFDE7F"
+theme[temp_mid]="#D1D071"
 theme[temp_end]="#FA777E"
 
 # CPU graph colors
@@ -80,16 +80,16 @@ theme[available_mid]=""
 theme[available_end]=""
 
 # Mem/Disk used meter
-theme[used_start]="#3FD09B"
+theme[used_start]="#65CBA0"
 theme[used_mid]=""
 theme[used_end]=""
 
 # Download graph colors
-theme[download_start]="#DFDE7F"
+theme[download_start]="#D1D071"
 theme[download_mid]="#E18E22"
 theme[download_end]="#FA777E"
 
 # Upload graph colors
 theme[upload_start]="#E18E22"
-theme[upload_mid]="#DFDE7F"
-theme[upload_end]="#3FD09B"
+theme[upload_mid]="#D1D071"
+theme[upload_end]="#65CBA0"

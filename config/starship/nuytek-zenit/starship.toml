@@ -46,10 +46,10 @@ continuation_prompt = "▶▶ "
 palette = "nuytek"
 
 [palettes.nuytek]
-background = "#EBEBEB"
-surface = "#F6F6F6"
+background = "#EFEFEF"
+surface = "#F7F7F7"
 text = "#14211D"
-main-fg = "#015250"
+main-fg = "#006561"
 support-fg = "#2F5C74"
 error = "#A82B3B"
 

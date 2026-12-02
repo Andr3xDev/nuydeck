@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 
 # General stuff — Nuytek Zenit
-background = #EBEBEB
+background = #EFEFEF
 foreground = #14211D
 cursor-color = #04C7C2
 cursor-text = #121212
@@ -12,28 +12,28 @@ selection-background = #8ACCC8
 selection-foreground = #14211D
 
 # Negro / gris — neutros
-palette = 0 = #F6F6F6
-palette = 8 = #5B6D67
+palette = 0 = #F7F7F7
+palette = 8 = #556761
 
 # Rojo — semáforo (error)
 palette = 1 = #A82B3B
 palette = 9 = #A82B3B
 
 # Verde — semáforo (éxito)
-palette = 2 = #006447
-palette = 10 = #006447
+palette = 2 = #15563C
+palette = 10 = #15563C
 
 # Amarillo/naranja — semáforo (warning/peligro)
-palette = 3 = #625F00
-palette = 11 = #625F00
+palette = 3 = #656207
+palette = 11 = #656207
 
 # Azul → slot que `ls`/LS_COLORS usa para directorios
-palette = 4 = #015250
-palette = 12 = #015250
+palette = 4 = #006561
+palette = 12 = #006561
 
 # Magenta → slot que ya usas para comandos (zsh-syntax-highlighting)
 palette = 5 = #2F5C74
-palette = 13 = #015250
+palette = 13 = #006561
 
 # Cian — identidad terciaria, uso raro
 palette = 6 = #2F5C74

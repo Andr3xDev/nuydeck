@@ -47,7 +47,7 @@ palette = "nuytek"
 
 [palettes.nuytek]
 background = "#121212"
-surface = "#1E1E1E"
+surface = "#181818"
 text = "#E7EFEC"
 main-fg = "#5AE2DD"
 support-fg = "#9BCAE6"

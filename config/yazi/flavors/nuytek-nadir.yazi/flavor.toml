@@ -17,49 +17,49 @@
 overall = { bg = "#121212" }
 
 [mgr]
-cwd = { fg = "#3FD09B" }
+cwd = { fg = "#65CBA0" }
 
 find_keyword = { fg = "#E18E22", bold = true, italic = true, underline = true }
-find_position = { fg = "#3FD09B", bg = "reset", bold = true, italic = true }
+find_position = { fg = "#65CBA0", bg = "reset", bold = true, italic = true }
 
 symlink_target = { italic = true }
 
-marker_copied = { fg = "#3FD09B", bg = "#3FD09B" }
-marker_cut = { fg = "#DFDE7F", bg = "#DFDE7F" }
+marker_copied = { fg = "#65CBA0", bg = "#65CBA0" }
+marker_cut = { fg = "#D1D071", bg = "#D1D071" }
 marker_marked = { fg = "#9BCAE6", bg = "#9BCAE6" }
 marker_selected = { fg = "#9BCAE6", bg = "#9BCAE6" }
 
-count_copied = { fg = "#121212", bg = "#3FD09B" }
-count_cut = { fg = "#121212", bg = "#DFDE7F" }
+count_copied = { fg = "#121212", bg = "#65CBA0" }
+count_cut = { fg = "#121212", bg = "#D1D071" }
 count_selected = { fg = "#121212", bg = "#5AE2DD" }
 
 border_symbol = "│"
-border_style = { fg = "#5E5E5E" }
+border_style = { fg = "#393939" }
 
 syntect_theme = ""
 
 [indicator]
 padding = { open = "█", close = "█" }
-parent = { fg = "#E7EFEC", bg = "#014442" }
+parent = { fg = "#E7EFEC", bg = "#003C3A" }
 current = { fg = "#121212", bg = "#5AE2DD" }
-preview = { fg = "#E7EFEC", bg = "#014442" }
+preview = { fg = "#E7EFEC", bg = "#003C3A" }
 
 [tabs]
 active = { fg = "#121212", bg = "#5AE2DD", bold = true }
-inactive = { fg = "#ADBEB8", bg = "#5E5E5E" }
+inactive = { fg = "#ADBEB8", bg = "#393939" }
 
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "█", close = "" }
 
 [mode]
 normal_main = { fg = "#121212", bg = "#5AE2DD", bold = true }
-normal_alt = { fg = "#E7EFEC", bg = "#1E1E1E", bold = true }
+normal_alt = { fg = "#E7EFEC", bg = "#181818", bold = true }
 
 select_main = { fg = "#121212", bg = "#9BCAE6", bold = true }
-select_alt = { fg = "#E7EFEC", bg = "#1E1E1E", bold = true }
+select_alt = { fg = "#E7EFEC", bg = "#181818", bold = true }
 
 unset_main = { fg = "#121212", bg = "#FA777E", bold = true }
-unset_alt = { fg = "#E7EFEC", bg = "#1E1E1E", bold = true }
+unset_alt = { fg = "#E7EFEC", bg = "#181818", bold = true }
 
 [status]
 overall = { bg = "#121212" }
@@ -91,7 +91,7 @@ title = { fg = "#FA777E", bold = true }
 body = { fg = "#E7EFEC" }
 list = { fg = "#E7EFEC" }
 btn_yes = { fg = "#121212", bg = "#5AE2DD", bold = true }
-btn_no = { fg = "#E7EFEC", bg = "#1E1E1E", bold = true }
+btn_no = { fg = "#E7EFEC", bg = "#181818", bold = true }
 btn_labels = ["  [y]es  ", "  (n)o  "]
 
 [spot]
@@ -119,7 +119,7 @@ selected = { reversed = true }
 
 [cmp]
 border = { fg = "#5AE2DD" }
-active = { bg = "#1E1E1E", fg = "#5AE2DD", bold = true }
+active = { bg = "#181818", fg = "#5AE2DD", bold = true }
 inactive = { fg = "#ADBEB8" }
 
 [tasks]
@@ -132,7 +132,7 @@ on = { fg = "#5AE2DD" }
 run = { fg = "#E18E22" }
 desc = { fg = "#E18E22" }
 hovered = { fg = "#121212", bg = "#5AE2DD", bold = true }
-footer = { fg = "#E7EFEC", bg = "#1E1E1E" }
+footer = { fg = "#E7EFEC", bg = "#181818" }
 
 [filetype]
 rules = [
