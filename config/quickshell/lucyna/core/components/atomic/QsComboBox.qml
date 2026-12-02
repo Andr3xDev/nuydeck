@@ -18,7 +18,7 @@ ComboBox {
         border.width: 1
         border.color: root.activeFocus
                           ? Theme.Tokens.color.accent
-                          : Theme.Tokens.color.borderControl
+                          : Theme.Tokens.color.borderStrong
     }
 
     contentItem: QsText {

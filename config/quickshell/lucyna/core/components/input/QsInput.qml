@@ -42,7 +42,7 @@ Item {
     property Item trailingContent
     property bool secret: false
     property bool selectAllOnFocus: false
-    property color borderColor: Theme.Tokens.color.borderControl
+    property color borderColor: Theme.Tokens.color.borderStrong
 
     signal accepted
     signal keyPressed(var event)

@@ -50,7 +50,7 @@ Rectangle {
     property color hoverLabelColor: labelColor
 
     property int   borderWidth: _variant === "outline" ? Theme.Tokens.border.sm : 0
-    property color borderColor: Theme.Tokens.color.borderControl
+    property color borderColor: Theme.Tokens.color.borderStrong
 
     signal clicked()
 
