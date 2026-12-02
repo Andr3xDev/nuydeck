@@ -24,32 +24,32 @@ type palette struct {
 	success       color.Color
 }
 
-// Tokens copied from ~/.config/quickshell/lucyna/core/theme/primitives/nuytek/Nadir.qml:15-35.
+// Values from the Nuytek DS tokens (nadir theme); onAccent is on-fill, success is accent-secondary.
 var nadir = palette{
 	dark:          true,
-	border:        lipgloss.Color("#323232"),
-	textMuted:     lipgloss.Color("#72837D"),
-	textSecondary: lipgloss.Color("#A7B4B0"),
-	textPrimary:   lipgloss.Color("#E9EDEB"),
-	onAccent:      lipgloss.Color("#151515"),
+	border:        lipgloss.Color("#393939"),
+	textMuted:     lipgloss.Color("#869B94"),
+	textSecondary: lipgloss.Color("#ADBEB8"),
+	textPrimary:   lipgloss.Color("#E7EFEC"),
+	onAccent:      lipgloss.Color("#121212"),
 	accent:        lipgloss.Color("#5AE2DD"),
-	warning:       lipgloss.Color("#F39049"),
-	failure:       lipgloss.Color("#EF616D"),
-	success:       lipgloss.Color("#84EB8D"),
+	warning:       lipgloss.Color("#E18E22"),
+	failure:       lipgloss.Color("#FA777E"),
+	success:       lipgloss.Color("#65CBA0"),
 }
 
-// Tokens copied from ~/.config/quickshell/lucyna/core/theme/primitives/nuytek/Zenit.qml:15-35.
+// Values from the Nuytek DS tokens (zenit theme); onAccent is the surface token (light text on the deep accent), success is accent-secondary.
 var zenit = palette{
 	dark:          false,
-	border:        lipgloss.Color("#DADCDC"),
-	textMuted:     lipgloss.Color("#5E6D67"),
-	textSecondary: lipgloss.Color("#4B5A54"),
-	textPrimary:   lipgloss.Color("#16211E"),
-	onAccent:      lipgloss.Color("#F7F8F8"),
-	accent:        lipgloss.Color("#0B726D"),
-	warning:       lipgloss.Color("#B85F1D"),
-	failure:       lipgloss.Color("#C23B46"),
-	success:       lipgloss.Color("#1E8A3B"),
+	border:        lipgloss.Color("#C8C8C8"),
+	textMuted:     lipgloss.Color("#556761"),
+	textSecondary: lipgloss.Color("#2F3B37"),
+	textPrimary:   lipgloss.Color("#14211D"),
+	onAccent:      lipgloss.Color("#F7F7F7"),
+	accent:        lipgloss.Color("#006561"),
+	warning:       lipgloss.Color("#854F01"),
+	failure:       lipgloss.Color("#A82B3B"),
+	success:       lipgloss.Color("#15563C"),
 }
 
 // Theme is the styles every screen renders with; its zero value renders unstyled.
