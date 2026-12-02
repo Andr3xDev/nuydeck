@@ -38,7 +38,7 @@ QtObject {
     }
 
     readonly property QtObject font: QtObject {
-        readonly property string sans: "Geist"
+        readonly property string sans: "IBM Plex Sans"
         readonly property string mono: "JetBrainsMono Nerd Font Mono"
         readonly property string icon: "Symbols Nerd Font"
     }
