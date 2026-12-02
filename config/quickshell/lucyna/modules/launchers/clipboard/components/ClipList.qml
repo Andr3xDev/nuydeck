@@ -59,7 +59,7 @@ Item {
 
         highlight: Rectangle {
             radius: Theme.Tokens.radius.lg
-            color: Theme.Tokens.color.surfaceHover
+            color: Theme.Tokens.color.selectedFill
         }
 
         delegate: Item {
@@ -127,7 +127,7 @@ Item {
                             maximumLineCount: 1
                             textFormat: Text.PlainText
                             text: rowItem.modelData.title
-                            color: rowItem.selected ? Theme.Tokens.color.textPrimary : Theme.Tokens.color.textSecondary
+                            color: rowItem.selected ? Theme.Tokens.color.selectedText : Theme.Tokens.color.textSecondary
 
                             Behavior on color {
                                 Animations.MotionColorAnimation { role: "stateFast" }
@@ -142,7 +142,7 @@ Item {
                             maximumLineCount: 1
                             textFormat: Text.PlainText
                             text: rowItem.modelData.subtitle
-                            color: Theme.Tokens.color.textMuted
+                            color: rowItem.selected ? Theme.Tokens.color.textSecondary : Theme.Tokens.color.textMuted
                         }
                     }
                 }
@@ -154,7 +154,7 @@ Item {
                     maximumLineCount: 1
                     textFormat: Text.PlainText
                     text: rowItem.modelData.subtitle
-                    color: Theme.Tokens.color.textMuted
+                    color: rowItem.selected ? Theme.Tokens.color.textSecondary : Theme.Tokens.color.textMuted
                 }
             }
         }

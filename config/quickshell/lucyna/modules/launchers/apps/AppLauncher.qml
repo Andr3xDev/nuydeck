@@ -99,11 +99,12 @@ PanelBase {
                     onCountChanged: { currentIndex = 0; positionViewAtBeginning(); }
                     highlight: Rectangle {
                         radius: Theme.Tokens.radius.lg
-                        color: Theme.Tokens.color.bgHover
+                        color: appList.currentItem && appList.currentItem.hovered ? Theme.Tokens.color.selectedFillHover : Theme.Tokens.color.selectedFill
                     }
                     delegate: Item {
                         id: delegateRoot
                         readonly property bool isCurrent: appList.currentIndex === index
+                        readonly property bool hovered: rowMouse.containsMouse
                         property var entry: modelData
                         width: appList.width
                         height: root.itemHeight
@@ -116,7 +117,7 @@ PanelBase {
                             QsText {
                                 text: modelData.name
                                 role: "title"
-                                color: delegateRoot.isCurrent ? Theme.Tokens.color.textPrimary : Theme.Tokens.color.textMuted
+                                color: delegateRoot.isCurrent ? Theme.Tokens.color.selectedText : Theme.Tokens.color.textMuted
                                 font.letterSpacing: 0.2
                                 height: root.itemHeight
                                 verticalAlignment: Text.AlignVCenter
@@ -125,6 +126,7 @@ PanelBase {
                             Behavior on scale { Animations.MotionAnimation { role: "stateFast" } }
                         }
                         MouseArea {
+                            id: rowMouse
                             anchors.fill: parent
                             hoverEnabled: true
                             onEntered: appList.lastCursor = mapToItem(null, mouseX, mouseY)
