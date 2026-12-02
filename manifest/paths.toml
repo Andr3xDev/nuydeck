@@ -119,10 +119,6 @@ path = ".local/bin/codegraph-health"
 # fonts root
 [[entry]]
 root = "fonts"
-path = "Geist"
-
-[[entry]]
-root = "fonts"
 path = "IBM_Plex_Sans"
 
 [[entry]]
@@ -156,14 +152,6 @@ pattern = "nuydeck/theme/"
 [[exclude]]
 root = "config"
 pattern = "nvim/lazy-lock.json"
-
-[[exclude]]
-root = "fonts"
-pattern = "Geist/.uuid"
-
-[[exclude]]
-root = "fonts"
-pattern = "Geist/static/.uuid"
 
 [[exclude]]
 root = "fonts"
