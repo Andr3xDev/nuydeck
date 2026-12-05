@@ -25,34 +25,34 @@ find_position = { fg = "#15563C", bg = "reset", bold = true, italic = true }
 symlink_target = { italic = true }
 
 marker_copied = { fg = "#15563C", bg = "#15563C" }
-marker_cut = { fg = "#656207", bg = "#656207" }
+marker_cut = { fg = "#625F00", bg = "#625F00" }
 marker_marked = { fg = "#2F5C74", bg = "#2F5C74" }
 marker_selected = { fg = "#2F5C74", bg = "#2F5C74" }
 
 count_copied = { fg = "#F7F7F7", bg = "#15563C" }
-count_cut = { fg = "#F7F7F7", bg = "#656207" }
-count_selected = { fg = "#121212", bg = "#04C7C2" }
+count_cut = { fg = "#F7F7F7", bg = "#625F00" }
+count_selected = { fg = "#121212", bg = "#0BB5B1" }
 
 border_symbol = "│"
-border_style = { fg = "#C8C8C8" }
+border_style = { fg = "#CFCFCF" }
 
 syntect_theme = ""
 
 [indicator]
 padding = { open = "█", close = "█" }
-parent  = { fg = "#14211D", bg = "#A3E6E2" }
-current = { fg = "#121212", bg = "#04C7C2" }
-preview = { fg = "#14211D", bg = "#A3E6E2" }
+parent  = { fg = "#14211D", bg = "#9FE7E3" }
+current = { fg = "#121212", bg = "#0BB5B1" }
+preview = { fg = "#14211D", bg = "#9FE7E3" }
 
 [tabs]
-active = { fg = "#121212", bg = "#04C7C2", bold = true }
-inactive = { fg = "#2F3B37", bg = "#C8C8C8" }
+active = { fg = "#121212", bg = "#0BB5B1", bold = true }
+inactive = { fg = "#2F3B37", bg = "#DEDEDE" }
 
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "█", close = "" }
 
 [mode]
-normal_main = { fg = "#121212", bg = "#04C7C2", bold = true }
+normal_main = { fg = "#121212", bg = "#0BB5B1", bold = true }
 normal_alt = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 
 select_main = { fg = "#F7F7F7", bg = "#2F5C74", bold = true }
@@ -66,7 +66,7 @@ overall = { bg = "#EFEFEF" }
 sep_left = { open = "█", close = "" }
 sep_right = { open = "", close = "█" }
 
-perm_sep = { fg = "#556761" }
+perm_sep = { fg = "#50625C" }
 perm_type = { fg = "#854F01" }
 perm_read = { fg = "#006561" }
 perm_write = { fg = "#A82B3B" }
@@ -80,17 +80,17 @@ progress_error = { fg = "#A82B3B", bg = "#EFEFEF" }
 cols = 3
 mask = { bg = "#EFEFEF" }
 cand = { fg = "#006561" }
-rest = { fg = "#556761" }
+rest = { fg = "#50625C" }
 desc = { fg = "#14211D" }
 separator = "  "
-separator_style = { fg = "#556761" }
+separator_style = { fg = "#50625C" }
 
 [confirm]
 border = { fg = "#006561" }
 title = { fg = "#A82B3B", bold = true }
 body = { fg = "#14211D" }
 list = { fg = "#14211D" }
-btn_yes = { fg = "#121212", bg = "#04C7C2", bold = true }
+btn_yes = { fg = "#121212", bg = "#0BB5B1", bold = true }
 btn_no = { fg = "#14211D", bg = "#F7F7F7", bold = true }
 btn_labels = ["  [y]es  ", "  (n)o  "]
 
@@ -99,7 +99,7 @@ border = { fg = "#006561" }
 title = { fg = "#006561", bold = true }
 
 tbl_col = { fg = "#006561" }
-tbl_cell = { fg = "#121212", bg = "#04C7C2", bold = true }
+tbl_cell = { fg = "#121212", bg = "#0BB5B1", bold = true }
 
 [notify]
 title_info = { fg = "#006561" }
@@ -125,17 +125,18 @@ inactive = { fg = "#2F3B37" }
 [tasks]
 border = { fg = "#006561" }
 title = { fg = "#006561", bold = true }
-hovered = { fg = "#121212", bg = "#04C7C2", bold = true }
+hovered = { fg = "#121212", bg = "#0BB5B1", bold = true }
 
 [help]
 on = { fg = "#006561" }
 run = { fg = "#854F01" }
 desc = { fg = "#854F01" }
-hovered = { fg = "#121212", bg = "#04C7C2", bold = true }
+hovered = { fg = "#121212", bg = "#0BB5B1", bold = true }
 footer = { fg = "#14211D", bg = "#F7F7F7" }
 
 [filetype]
 rules = [
+  # Code, text and directories fall through to text-primary below
   { mime = "image/*", fg = "#2F5C74" },
   { mime = "{audio,video}/*", fg = "#854F01" },
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#A82B3B" },

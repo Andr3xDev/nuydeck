@@ -8,9 +8,8 @@
 #                                                       `--"    
 #             _______
 #　　　　　 /  ＞　　フ     
-#　　　　　| 　_　 _ l      RESUME: Custom pront for terminals and complement
-#　 　　　／` ミ＿xノ               because i use OhMyZsh.
-#　　 　 /　　　 　 |
+#　　　　　| 　_　 _ l      RESUME: Custom prompt, complementing Oh My Zsh.
+#　 　　　／` ミ＿xノ#　　 　 /　　　 　 |
 #　　　 /　 ヽ　　 ﾉ
 #　 　 │　　|　|　|         AUTHOR:  Andr3xDev
 #　／￣|　　 |　|　|        URL: https://github.com/Andr3xDev/nuydeck
@@ -46,12 +45,11 @@ continuation_prompt = "▶▶ "
 palette = "nuytek"
 
 [palettes.nuytek]
-background = "#121212"
 surface = "#181818"
 text = "#E7EFEC"
 main-fg = "#5AE2DD"
 support-fg = "#9BCAE6"
-error = "#FA777E"
+error = "#FF7C82"
 
 
 #-------------------------------------------------------------------------------------

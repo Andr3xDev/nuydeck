@@ -9,7 +9,7 @@
 #           _______
 #　　　　　 /  ＞　　フ     
 #　　　　　| 　_　 _ l      RESUME: basic configs to this terminal, using 
-#　 　　　／` ミ＿xノ               default keyblinds
+#　 　　　／` ミ＿xノ               default keybinds
 #　　 　 /　　　 　 |
 #　　　 /　 ヽ　　 ﾉ
 #　 　 │　　|　|　|         AUTHOR:  Andr3xDev
@@ -47,7 +47,7 @@ shell-integration-features = no-cursor
 selection-clear-on-copy = true
 mouse-scroll-multiplier = 0.9
 #--------------------------------------------------------------------------------
-#  Keyblinds
+#  Keybinds
 #--------------------------------------------------------------------------------
 
 #--- Others ---#
