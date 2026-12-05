@@ -10,9 +10,7 @@ import "./primitives" as Primitives
     reactive on currentTheme) and the static Scale singleton (layer 1,
     non-color), and exposes the semantic roles consumers should use.
 
-    ThemeManager itself lives in this same directory, so it is visible
-    here with no import statement (implicit directory import). Scale
-    lives under ./primitives and needs the explicit import above.
+    ThemeManager is in this directory (implicit import); Scale needs the import above.
 */
 QtObject {
     readonly property QtObject color: QtObject {
@@ -22,9 +20,10 @@ QtObject {
         readonly property color border:         ThemeManager.p.neutral.border
         readonly property color borderMuted:    ThemeManager.p.neutral.borderMuted
         readonly property color borderStrong:   ThemeManager.p.neutral.borderStrong
+        readonly property color borderField:    ThemeManager.p.neutral.borderField
         readonly property color borderControl:  ThemeManager.p.neutral.borderControl
-        readonly property color bgHover:        ThemeManager.p.neutral.bgHover
-        readonly property color bgPressed:      ThemeManager.p.neutral.bgPressed
+        readonly property color focusField:     ThemeManager.p.neutral.focusField
+        readonly property color fieldFill:      ThemeManager.p.neutral.fieldFill
         readonly property color surfaceHover:   ThemeManager.p.neutral.surfaceHover
         readonly property color surfacePressed: ThemeManager.p.neutral.surfacePressed
         readonly property color raisedHover:    ThemeManager.p.neutral.raisedHover
@@ -51,19 +50,13 @@ QtObject {
         readonly property color warning:        ThemeManager.p.hue.orange.fill
         readonly property color warningSurface: ThemeManager.p.hue.orange.surface
 
-        // Reference-only aliases (doc: "hue names are aliases now"). Same
-        // values as their role counterpart, kept for non-role-specific
-        // consumers (per-metric icon color coding, palette/wallpaper talk).
+        // Palette-talk aliases of the trident roles (DS: turquoise, aquamarine); role-specific code uses the role names.
         readonly property color turquoise:         accent
         readonly property color aquamarine:        accentSecondary
         readonly property color aquamarineSurface: accentSecondarySurface
 
-        // Transparency exception: the scrim dims content that isn't ours
-        // (wallpaper/windows behind launchers/panels), which no opaque
-        // palette color can achieve. Never permitted elsewhere.
-        // QML parses hex as #AARRGGBB, not CSS's #RRGGBBAA — this is
-        // #121212 at 40% alpha (the design doc writes it #12121266 in CSS order).
-        readonly property color scrim: "#66121212"
+        // Translucent by design: the scrim must dim wallpaper and windows that are not ours; no opaque color can. Value differs per theme.
+        readonly property color scrim: ThemeManager.p.neutral.scrim
     }
 
     // Direct passthrough to Scale — these scale names are already role names,
@@ -209,19 +202,18 @@ QtObject {
 
     // Hover rule: hover and pressed are one step toward the text from the layer
     // the item sits on ("bg" | "surface" | "raised"); idle neutral fills stay
-    // transparent so they read on any layer. Use color.accentSurface for
-    // accent-owned affordances (delete, confirm, select) where the hover
-    // should read as "this action matters".
+    // transparent so they read on any layer. "bg" uses the surface steps: the DS
+    // has no bg pressed step, and ghost/icon hovers use surface-hover even on bg.
+    // Use color.accentSurface for accent-owned affordances (delete, confirm,
+    // select) where the hover should read as "this action matters".
     function hoverFor(layer) {
-        if (layer === "surface") return color.surfaceHover
-        if (layer === "raised")  return color.raisedHover
-        return color.bgHover
+        if (layer === "raised") return color.raisedHover
+        return color.surfaceHover
     }
 
     function pressedFor(layer) {
-        if (layer === "surface") return color.surfacePressed
-        if (layer === "raised")  return color.raisedPressed
-        return color.bgPressed
+        if (layer === "raised") return color.raisedPressed
+        return color.surfacePressed
     }
 
     // Shared severity->color decision. Callers keep their own thresholds;
