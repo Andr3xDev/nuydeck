@@ -13,12 +13,12 @@ ComboBox {
     implicitHeight: 32
 
     background: Rectangle {
-        color:        "transparent"
-        radius:       Theme.Tokens.radius.lg
-        border.width: 1
-        border.color: root.activeFocus
-                          ? Theme.Tokens.color.accent
-                          : Theme.Tokens.color.borderStrong
+        color:        Theme.Tokens.color.fieldFill
+        radius:       Theme.Tokens.radius.sm
+        border.width: root.activeFocus ? Theme.Tokens.border.md : Theme.Tokens.border.sm
+        border.color: root.activeFocus ? Theme.Tokens.color.focusField
+                    : root.hovered ? Theme.Tokens.color.borderControl
+                    : Theme.Tokens.color.borderField
     }
 
     contentItem: QsText {
@@ -58,7 +58,7 @@ ComboBox {
 
         background: Rectangle {
             color:        Theme.Tokens.color.surfaceRaised
-            radius:       Theme.Tokens.radius.lg
+            radius:       Theme.Tokens.radius.md
             border.width: 1
             border.color: Theme.Tokens.color.border
         }

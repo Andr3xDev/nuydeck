@@ -3,14 +3,14 @@ import "../../theme" as Theme
 import "../../animations" as Animations
 
 /*!
-    QsButton — polivalent button for module UIs.
+    QsButton — general-purpose button for module UIs.
 
     Not for bar widgets (those have active/toggle state and their own components).
 
     Variants
     --------
     "ghost"   transparent, hover/pressed fill of its `hostLayer`, textPrimary label  (default)
-    "outline" ghost + control border
+    "outline" ghost + strong border (control border on hover)
     "filled"  hue surface bg, hue fill label
 
     `hostLayer` ("bg" | "surface" | "raised") names the layer the button sits on;
@@ -105,7 +105,9 @@ Rectangle {
          : _area.containsMouse ? hoverColor : bgColor
     radius:       _size.radius
     border.width: _focused ? Theme.Tokens.border.sm : borderWidth
-    border.color: _focused ? focusColor : borderColor
+    border.color: _focused ? focusColor
+                : _variant === "outline" && enabled && _area.containsMouse ? Theme.Tokens.color.borderControl
+                : borderColor
 
     Behavior on color { Animations.MotionColorAnimation { role: "stateFast" } }
 

@@ -20,7 +20,7 @@ Rectangle {
 
     width: root.panelWidth
     height: root.panelHeight
-    color: Theme.Tokens.color.surfaceRaised
+    color: Theme.Tokens.color.bg
     radius: Theme.Tokens.radius.panel
     border.width: Theme.Tokens.comp.panelSurface.strokeWidth
     border.color: Theme.Tokens.color.border
