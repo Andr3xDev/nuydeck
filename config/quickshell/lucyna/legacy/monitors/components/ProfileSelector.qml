@@ -169,12 +169,14 @@ Item {
 
                 QsButton {
                     label:      "Apply"
+                    hostLayer:  "surface"
                     labelColor: Theme.Tokens.color.textMuted
                     onClicked:  root.profileSelected(profile.id)
                 }
 
                 QsButton {
                     glyph:      "✕"
+                    hostLayer:  "surface"
                     width:      24
                     labelColor: Theme.Tokens.color.textMuted
                     onClicked:  root.deleteRequested(profile.id)

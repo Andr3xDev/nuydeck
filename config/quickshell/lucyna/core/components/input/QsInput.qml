@@ -9,13 +9,15 @@ import "../../animations" as Animations
 
     Styles
     ------
-    "boxed"     surface box, neutral border, glyph and leading/trailing content (default)
+    "boxed"     field-fill box, field border (control border on hover), glyph and leading/trailing content (default);
+                while focused the edge becomes the focusField ring (border.md), no offset (DS typing ring)
     "underline" no box, a single bottom line; no glyph, no slots.
                 Placeholder fades out on input; with a centered field the
                 cursor sits at the end of the placeholder.
 
     Unknown style renders as boxed; unknown size renders as md. Chrome is
-    neutral: focus is shown by the cursor, never by the border or line.
+    neutral: focus is shown by the cursor, plus the focusField ring on the
+    boxed style; the underline style never shows it on the line.
     Key handling stays with the consumer through `accepted` and `keyPressed`
     (set `event.accepted` to consume). The atom never grabs focus; hosts call
     `focusInput()`. `flashError()` plays a transient shake plus danger flash.
@@ -42,7 +44,7 @@ Item {
     property Item trailingContent
     property bool secret: false
     property bool selectAllOnFocus: false
-    property color borderColor: Theme.Tokens.color.border
+    property color borderColor: Theme.Tokens.color.borderField
 
     signal accepted
     signal keyPressed(var event)
@@ -63,7 +65,7 @@ Item {
         sm: {
             height: Theme.Tokens.space.xxl,
             textSize: Theme.Tokens.text.compactMd,
-            radius: Theme.Tokens.radius.md,
+            radius: Theme.Tokens.radius.sm,
             padV: Theme.Tokens.space.xs,
             inset: Theme.Tokens.space.sm,
             iconInset: Theme.Tokens.space.sm,
@@ -73,7 +75,7 @@ Item {
         md: {
             height: Theme.Tokens.space.xxl + Theme.Tokens.space.xs,
             textSize: Theme.Tokens.text.compactLg,
-            radius: Theme.Tokens.radius.lg,
+            radius: Theme.Tokens.radius.sm,
             padV: Theme.Tokens.space.sm,
             inset: Theme.Tokens.space.md,
             iconInset: Theme.Tokens.comp.searchField.iconInset,
@@ -83,7 +85,7 @@ Item {
         lg: {
             height: Theme.Tokens.space.xxl + Theme.Tokens.space.md,
             textSize: Theme.Tokens.text.compactLg,
-            radius: Theme.Tokens.radius.lg,
+            radius: Theme.Tokens.radius.sm,
             padV: Theme.Tokens.comp.searchField.verticalPadding,
             inset: Theme.Tokens.space.md,
             iconInset: Theme.Tokens.comp.searchField.iconInset,
@@ -134,10 +136,11 @@ Item {
         }
         background: Rectangle {
             visible: root._boxed
-            color: Theme.Tokens.color.surface
+            color: Theme.Tokens.color.fieldFill
             radius: root._size.radius
-            border.width: Theme.Tokens.border.sm
-            border.color: Qt.tint(root.borderColor, root._errorTint)
+            border.width: field.activeFocus ? Theme.Tokens.border.md : Theme.Tokens.border.sm
+            border.color: Qt.tint(field.activeFocus ? Theme.Tokens.color.focusField
+                                : field.hovered ? Theme.Tokens.color.borderControl : root.borderColor, root._errorTint)
             QsText {
                 visible: root.glyph !== ""
                 text: root.glyph

@@ -21,7 +21,6 @@ SearchField {
     readonly property real _blockCursorOpacity: 0.5
     property real _blink: 1
 
-    borderColor: Theme.Tokens.color.border
     iconColor: Theme.Tokens.color.aquamarine
 
     onKeyPressed: event => root.keymap.handleKey(event)

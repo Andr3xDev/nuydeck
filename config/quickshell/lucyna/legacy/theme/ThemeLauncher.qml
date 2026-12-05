@@ -185,9 +185,9 @@ Item {
                 width: 280
                 implicitHeight: contentColumn.implicitHeight + 32
                 height: implicitHeight
-                color: Theme.Tokens.color.surface
+                color: Theme.Tokens.color.surfaceRaised
                 radius: Theme.Tokens.radius.none
-                border.color: Theme.Tokens.color.borderStrong
+                border.color: Theme.Tokens.color.border
                 border.width: 1
                 focusPolicy: Qt.StrongFocus
 
@@ -225,7 +225,7 @@ Item {
                             radius: 2
                             color: closeMouseArea.containsMouse
                                 ? Theme.Tokens.color.accentSurface
-                                : Theme.Tokens.color.bg
+                                : Qt.alpha(Theme.Tokens.color.accentSurface, 0)
 
                             QsText {
                                 anchors.centerIn: parent

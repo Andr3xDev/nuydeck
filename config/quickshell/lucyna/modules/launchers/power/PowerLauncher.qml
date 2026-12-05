@@ -159,7 +159,9 @@ PanelBase {
                             width: root.actionSize
                             height: root.actionSize
                             radius: Theme.Tokens.radius.lg
-                            color: isConfirming ? Theme.Tokens.color.accentSurface : Theme.Tokens.color.surface
+                            color: isConfirming ? Theme.Tokens.color.accentSurface
+                                 : isHighlighted ? Theme.Tokens.color.surfaceHover
+                                 : Qt.alpha(Theme.Tokens.color.surfaceHover, 0)
                             border.width: isSelected ? Theme.Tokens.border.md : Theme.Tokens.border.sm
                             border.color: isHighlighted ? Theme.Tokens.color.accent : Theme.Tokens.color.border
 

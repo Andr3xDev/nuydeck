@@ -188,7 +188,9 @@ Item {
                 implicitHeight: viewLoader.implicitHeight + Theme.Tokens.space.sm * 2
 
                 radius: Theme.Tokens.radius.lg
-                color: Theme.Tokens.color.surface
+                color: Theme.Tokens.color.surfaceRaised
+                border.width: Theme.Tokens.border.sm
+                border.color: Theme.Tokens.color.border
 
                 // Slide from below the screen edge (full extent: the pill's
                 // own height plus its resting margin) up to its resting

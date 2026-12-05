@@ -1,44 +1,43 @@
 # ---------------------------------------------------------------------------
 # Nuytek Nadir
-# Ghostty terminal color scheme for the Nuytek Nadir theme
 # ---------------------------------------------------------------------------
 
-# General stuff — Nuytek Nadir
-background = #151515
-foreground = #E9EDEB
+# Base colors
+background = #121212
+foreground = #E7EFEC
 cursor-color = #5AE2DD
-cursor-text = #151515
-selection-background = #143937
-selection-foreground = #E9EDEB
+cursor-text = #121212
+selection-background = #0E4C4A
+selection-foreground = #E7EFEC
 
-# Negro / gris — neutros
-palette = 0 = #232323
-palette = 8 = #72837D
+# 0 surface, 8 text-muted
+palette = 0 = #181818
+palette = 8 = #8A9F98
 
 # Rojo — semáforo (error)
-palette = 1 = #EF616D
-palette = 9 = #EF616D
+palette = 1 = #FF7C82
+palette = 9 = #FF7C82
 
-# Verde — semáforo (éxito)
-palette = 2 = #67E4B2
-palette = 10 = #67E4B2
+# 2/10 aquamarine (accent-secondary), on purpose
+palette = 2 = #65CBA0
+palette = 10 = #65CBA0
 
-# Amarillo/naranja — semáforo (warning/peligro)
-palette = 3 = #ECEC8D
-palette = 11 = #ECEC8D
+# Amarillo — categoría (no semáforo)
+palette = 3 = #D1D071
+palette = 11 = #D1D071
 
-# Azul → slot que `ls`/LS_COLORS usa para directorios
+# 4/12 accent: directories in ls/LS_COLORS
 palette = 4 = #5AE2DD
 palette = 12 = #5AE2DD
 
-# Magenta → slot que ya usas para comandos (zsh-syntax-highlighting)
-palette = 5 = #A6D5F2
+# 5 info, 13 accent: commands in zsh-syntax-highlighting
+palette = 5 = #9BCAE6
 palette = 13 = #5AE2DD
 
-# Cian — identidad terciaria, uso raro
-palette = 6 = #A6D5F2
-palette = 14 = #A6D5F2
+# 6/14 info (third of the trident), rarely used
+palette = 6 = #9BCAE6
+palette = 14 = #9BCAE6
 
-# Blanco
-palette = 7 = #A7B4B0
-palette = 15 = #E9EDEB
+# 7 text-secondary, 15 text-primary
+palette = 7 = #ADBEB8
+palette = 15 = #E7EFEC

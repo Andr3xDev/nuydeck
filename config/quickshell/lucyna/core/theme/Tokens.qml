@@ -10,17 +10,27 @@ import "./primitives" as Primitives
     reactive on currentTheme) and the static Scale singleton (layer 1,
     non-color), and exposes the semantic roles consumers should use.
 
-    ThemeManager itself lives in this same directory, so it is visible
-    here with no import statement (implicit directory import). Scale
-    lives under ./primitives and needs the explicit import above.
+    ThemeManager is in this directory (implicit import); Scale needs the import above.
 */
 QtObject {
     readonly property QtObject color: QtObject {
         readonly property color bg:             ThemeManager.p.neutral.bg
         readonly property color surface:        ThemeManager.p.neutral.surface
+        readonly property color surfaceRaised:  ThemeManager.p.neutral.surfaceRaised
         readonly property color border:         ThemeManager.p.neutral.border
         readonly property color borderMuted:    ThemeManager.p.neutral.borderMuted
         readonly property color borderStrong:   ThemeManager.p.neutral.borderStrong
+        readonly property color borderField:    ThemeManager.p.neutral.borderField
+        readonly property color borderControl:  ThemeManager.p.neutral.borderControl
+        readonly property color focusField:     ThemeManager.p.neutral.focusField
+        readonly property color fieldFill:      ThemeManager.p.neutral.fieldFill
+        readonly property color surfaceHover:   ThemeManager.p.neutral.surfaceHover
+        readonly property color surfacePressed: ThemeManager.p.neutral.surfacePressed
+        readonly property color raisedHover:    ThemeManager.p.neutral.raisedHover
+        readonly property color raisedPressed:  ThemeManager.p.neutral.raisedPressed
+        readonly property color selectedFill:      ThemeManager.p.neutral.selectedFill
+        readonly property color selectedFillHover: ThemeManager.p.neutral.selectedFillHover
+        readonly property color selectedText:      ThemeManager.p.hue.turquoise.fill
         readonly property color textPrimary:    ThemeManager.p.neutral.textPrimary
         readonly property color textSecondary:  ThemeManager.p.neutral.textSecondary
         readonly property color textMuted:      ThemeManager.p.neutral.textMuted
@@ -40,29 +50,13 @@ QtObject {
         readonly property color warning:        ThemeManager.p.hue.orange.fill
         readonly property color warningSurface: ThemeManager.p.hue.orange.surface
 
-        readonly property color yellow:        ThemeManager.p.hue.yellow.fill
-        readonly property color yellowSurface: ThemeManager.p.hue.yellow.surface
-        readonly property color purple:        ThemeManager.p.hue.purple.fill
-        readonly property color purpleSurface: ThemeManager.p.hue.purple.surface
-        readonly property color pink:          ThemeManager.p.hue.pink.fill
-        readonly property color pinkSurface:   ThemeManager.p.hue.pink.surface
-
-        // Reference-only aliases (doc: "hue names are aliases now"). Same
-        // values as their role counterpart, kept for non-role-specific
-        // consumers (per-metric icon color coding, palette/wallpaper talk).
+        // Palette-talk aliases of the trident roles (DS: turquoise, aquamarine); role-specific code uses the role names.
         readonly property color turquoise:         accent
-        readonly property color turquoiseSurface:  accentSurface
         readonly property color aquamarine:        accentSecondary
         readonly property color aquamarineSurface: accentSecondarySurface
-        readonly property color blue:        info
-        readonly property color blueSurface: infoSurface
 
-        // Transparency exception: the scrim dims content that isn't ours
-        // (wallpaper/windows behind launchers/panels), which no opaque
-        // palette color can achieve. Never permitted elsewhere.
-        // QML parses hex as #AARRGGBB, not CSS's #RRGGBBAA — this is
-        // #151515 at 40% alpha (the design doc writes it #15151566 in CSS order).
-        readonly property color scrim: "#77151515"
+        // Translucent by design: the scrim must dim wallpaper and windows that are not ours; no opaque color can. Value differs per theme.
+        readonly property color scrim: ThemeManager.p.neutral.scrim
     }
 
     // Direct passthrough to Scale — these scale names are already role names,
@@ -75,21 +69,7 @@ QtObject {
     readonly property QtObject border: Primitives.Scale.border
 
     readonly property QtObject motion: QtObject {
-        // Bezier curve primitives — passthrough of MotionCurves.qml,
-        // never read directly by a consumer (see role below).
-        readonly property QtObject curve: QtObject {
-            readonly property QtObject expressiveFastSpatial: Primitives.MotionCurves.expressiveFastSpatial
-            readonly property QtObject expressiveDefaultSpatial: Primitives.MotionCurves.expressiveDefaultSpatial
-            readonly property QtObject expressiveSlowSpatial: Primitives.MotionCurves.expressiveSlowSpatial
-            readonly property QtObject expressiveEffects: Primitives.MotionCurves.expressiveEffects
-            readonly property QtObject emphasized: Primitives.MotionCurves.emphasized
-            readonly property QtObject standard: Primitives.MotionCurves.standard
-            readonly property QtObject standardDecel: Primitives.MotionCurves.standardDecel
-            readonly property QtObject standardAccel: Primitives.MotionCurves.standardAccel
-            readonly property QtObject fastOutSlowIn: Primitives.MotionCurves.fastOutSlowIn
-        }
-
-        // Semantic roles: every Behavior reads exactly one role entry, never curve.* directly.
+        // Semantic roles: every Behavior reads exactly one role entry.
         readonly property QtObject role: QtObject {
             readonly property QtObject panelEnter: QtObject {
                 readonly property var curve: Primitives.MotionCurves.fastOutSlowIn.points
@@ -102,14 +82,6 @@ QtObject {
             readonly property QtObject effectsEnter: QtObject {
                 readonly property var curve: Primitives.MotionCurves.expressiveEffects.default_.points
                 readonly property int duration: 200
-            }
-            readonly property QtObject effectsExit: QtObject {
-                readonly property var curve: Primitives.MotionCurves.expressiveEffects.fast.points
-                readonly property int duration: 150
-            }
-            readonly property QtObject toggleSpatial: QtObject {
-                readonly property var curve: Primitives.MotionCurves.expressiveFastSpatial.points
-                readonly property int duration: 350
             }
 
             // Micro-interaction roles for hover, toggle and state-color changes; they share
@@ -228,9 +200,21 @@ QtObject {
         }
     }
 
-    // Hover rule: use color.surface for navigation/list-row hover states;
-    // use color.accentSurface for accent-owned affordances (delete, confirm,
+    // Hover rule: hover and pressed are one step toward the text from the layer
+    // the item sits on ("bg" | "surface" | "raised"); idle neutral fills stay
+    // transparent so they read on any layer. "bg" uses the surface steps: the DS
+    // has no bg pressed step, and ghost/icon hovers use surface-hover even on bg.
+    // Use color.accentSurface for accent-owned affordances (delete, confirm,
     // select) where the hover should read as "this action matters".
+    function hoverFor(layer) {
+        if (layer === "raised") return color.raisedHover
+        return color.surfaceHover
+    }
+
+    function pressedFor(layer) {
+        if (layer === "raised") return color.raisedPressed
+        return color.surfacePressed
+    }
 
     // Shared severity->color decision. Callers keep their own thresholds;
     // only the color mapping is centralized here.
